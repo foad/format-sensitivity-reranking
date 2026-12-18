@@ -40,11 +40,10 @@ notebooks/**/*.html
 htmlcov/
 .pytest_cache/
 
-# GPU holds for seed sweeps, and the holder test
+# GPU holds for seed sweeps
 data/**/hold_*.flag
 data/**/hold_*.log
 data/**/hold_*.hare.log
-data/hold_gpu/
 
 # Release archives built by scripts/release/package.sh
 dist/

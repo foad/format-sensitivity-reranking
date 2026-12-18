@@ -5,13 +5,13 @@
 | Component | Path | Licence | Notes |
 |---|---|---|---|
 | Source code | `src/`, `scripts/`, `notebooks/` | MIT | This repository's own code. |
-| Derived corpora | `data/` | CC BY-SA 3.0 | Derived from Natural Questions / Wikipedia. |
-| MiniLM-L6 adapters | `adapters/minilm_l6_*` | Apache-2.0 (inherited) | Base: `cross-encoder/ms-marco-MiniLM-L6-v2`. |
-| MiniLM-L12 adapters | `adapters/minilm_l12_*` | Apache-2.0 (inherited) | Base: `cross-encoder/ms-marco-MiniLM-L12-v2`. |
-| bge-base adapters | `adapters/bge_base_*` | MIT (inherited) | Base: `BAAI/bge-reranker-base`. |
-| bge-v2-m3 adapters | `adapters/bge_v2_m3_*` | Apache-2.0 (inherited) | Base: `BAAI/bge-reranker-v2-m3`. |
-| mxbai adapters | `adapters/mxbai_v1_*` | Apache-2.0 (inherited) | Base: `mixedbread-ai/mxbai-rerank-base-v1`. |
-| jina adapters | `adapters/jina_v2_*` | CC BY-NC 4.0 (inherited) | Base: `jinaai/jina-reranker-v2-base-multilingual`. |
+| Derived corpora and results | `data/` | CC BY-SA 3.0 | Derived from Natural Questions / Wikipedia. |
+| MiniLM-L6 adapters | `data/nq/h2/train/minilm_l6_*` | Apache-2.0 (inherited) | Base: `cross-encoder/ms-marco-MiniLM-L6-v2`. |
+| MiniLM-L12 adapters | `data/nq/h2/train/minilm_l12_*` | Apache-2.0 (inherited) | Base: `cross-encoder/ms-marco-MiniLM-L12-v2`. |
+| bge-base adapters | `data/nq/h2/train/bge_base_*` | MIT (inherited) | Base: `BAAI/bge-reranker-base`. |
+| bge-v2-m3 adapters | `data/nq/h2/train/bge_v2_m3_*` | Apache-2.0 (inherited) | Base: `BAAI/bge-reranker-v2-m3`. |
+| mxbai adapters | `data/nq/h2/train/mxbai_v1_*` | Apache-2.0 (inherited) | Base: `mixedbread-ai/mxbai-rerank-base-v1`. |
+| jina adapters | `data/nq/h2/train/jina_v2_*` | CC BY-NC 4.0 (inherited) | Base: `jinaai/jina-reranker-v2-base-multilingual`. |
 
 ## Dataset attribution
 

@@ -16,11 +16,11 @@ Each adapter inherits its base model's licence (see [`../SOURCES.md`](../SOURCES
 
 | Adapter | Base model | Licence |
 |---|---|---|
-| `minilm_l6_*`, `minilm_l6_pooler_*` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Apache-2.0-compatible |
-| `minilm_l12_*`, `minilm_l12_pooler_*` | `cross-encoder/ms-marco-MiniLM-L12-v2` | Apache-2.0-compatible |
+| `minilm_l6_*`, `minilm_l6_pooler_*` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Apache-2.0 |
+| `minilm_l12_*`, `minilm_l12_pooler_*` | `cross-encoder/ms-marco-MiniLM-L12-v2` | Apache-2.0 |
 | `bge_base_*` | `BAAI/bge-reranker-base` | MIT |
-| `bge_v2_m3_*` | `BAAI/bge-reranker-v2-m3` | Apache-2.0-compatible |
-| `mxbai_v1_*`, `mxbai_v1_pooler_*` | `mixedbread-ai/mxbai-rerank-base-v1` | Apache-2.0-compatible |
+| `bge_v2_m3_*` | `BAAI/bge-reranker-v2-m3` | Apache-2.0 |
+| `mxbai_v1_*`, `mxbai_v1_pooler_*` | `mixedbread-ai/mxbai-rerank-base-v1` | Apache-2.0 |
 | `jina_v2_*` | `jinaai/jina-reranker-v2-base-multilingual` | CC BY-NC 4.0, non-commercial |
 
 ## Layout

@@ -7,7 +7,7 @@ Licensed CC BY-SA 3.0 (see [`LICENSE`](LICENSE))
 The result JSONs and their run logs are in the repository. The corpus and the
 trained adapters are not: download them from the release and unpack each archive
 from the repository root, or build them manually. `corpus.tar.gz` holds the
-corpus, `corpus-redraws.tar.gz` the four further split draws, and each
+corpus, `corpus-redraws.tar.gz` the splits of the other four draws, and each
 `adapters-<model>.tar.gz` one model's adapters (see
 [`../adapters/README.md`](../adapters/README.md)).
 
@@ -18,11 +18,15 @@ corpus, `corpus-redraws.tar.gz` the four further split draws, and each
 | `nq/h1/*.json` | Per-model H1 results, both axes and both modes. Tracked | `scripts/h1/run.sh` |
 | `nq/h1/*_candidates*.json` | Candidate lists, rebuilt by the measurement | `scripts/within_query.py` |
 | `nq/prose.json`, `nq/prose_eval.json` | The prose corpus, Wikipedia paragraphs with no metadata | `scripts/corpus/prose.py`, `prose_eval.py` |
-| `nq_s{seed}/splits/` | The four further split draws. Release asset `corpus-redraws.tar.gz` | `scripts/corpus/split.py` |
+| `nq_s{seed}/splits/` | The splits of the draws with seeds 1 to 4. Release asset `corpus-redraws.tar.gz` | `scripts/corpus/split.py` |
+| `nq_s{seed}/h1/*.json` | H1 results on the test split of those draws. Tracked | `scripts/h1/run.sh` with `DATA_ROOT` |
+| `nq/h2/{split}_{axis}_{model}_{arm}.json` | H2 results of the untrained model (`base`) and every trained arm on `dev` and `test`, both axes. Tracked | `scripts/h2/run.sh`, `seed_sweep.sh` |
+| `nq/h2/prose_mrr_*.json` | Prose ranking of the untrained model and every Phase 2 arm. Tracked | `scripts/h2/prose.sh` |
 | `nq/h2/selection/`, `nq/h2/comparison/` | H2 weight selection and arm comparisons. Tracked | `scripts/h2/run.sh` |
+| `nq/h2/train/*/train.jsonl` | The training log of every arm. Tracked | `scripts/h2/train.py` |
 | `nq/h2/train/*/adapter/` | Trained adapters. Release assets `adapters-<model>.tar.gz` | `scripts/h2/run.sh` and the study drivers |
-| `nq/h2/pooler/`, `format_geometry/`, `standardisation/` | Supporting-study results. Tracked | see [`../docs/reproduction.md`](../docs/reproduction.md) |
-| `nq/h2/head_probe/*.npy` | Cached representations for the representation study. Neither tracked nor released; rebuilt by the capture | `scripts/h2/representation_capture.sh` |
+| `nq/h2/pooler/`, `head_weight_change.json`, `format_geometry/`, `standardisation/` | Supporting-study results. Tracked | see [`../docs/reproduction.md`](../docs/reproduction.md) |
+| `nq/h2/head_probe/` | Cached representations for the representation study. The `.npy` arrays are neither tracked nor released and are rebuilt by the capture; their descriptions and logs are tracked | `scripts/h2/representation_capture.sh` |
 | `nq/matched_{train,validation}.json` | The raw Wikipedia HTML cache (2.9 GB). Not released; only needed to re-parse without re-streaming | `scripts/corpus/fetch.py` |
 
 ## Result file names

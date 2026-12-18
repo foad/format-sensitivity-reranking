@@ -28,16 +28,18 @@ uv run python scripts/corpus/build_corpus.py \
     --data-root data/smoke --limit 2000 --cache-k 10
 ```
 
-Then build the corpus into `data/nq/`:
+Then build the corpus into `data/nq/`, with the prose corpus the H2 prose check
+reads:
 
 ```bash
-uv run python scripts/corpus/build_corpus.py
+uv run python scripts/corpus/build_corpus.py --prose
 ```
 
 The dataset revision is pinned, so a rebuild reproduces the corpus. Options:
-`--fetch` keeps the raw HTML cache, `--force` rebuilds, `--require-clean`
-refuses to build from an uncommitted working tree, and `--revision` builds from
-a different revision.
+`--prose` also builds the prose corpus, `--fetch` keeps the raw HTML cache,
+`--force` rebuilds, and `--require-clean` refuses to build from an uncommitted
+working tree. To parse a different dataset revision, run
+`scripts/corpus/parse.py --revision` on its own.
 
 ### Checking the result
 

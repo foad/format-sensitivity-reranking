@@ -30,7 +30,7 @@ Results are means over five training seeds, with intervals that resample both th
 
 - The invariance term reduces out-of-distribution sensitivity on **five of the six** models, by **0.051** (mxbai-v1) to **0.213** (bge-v2-m3) in maximum pairwise |d| on the held-out format, and every seed reduces on all five. MiniLM-L6 does not: its mean change is -0.021 and its interval spans zero. The reduction is measured against a rank-only control, so it is the contribution of the invariance term rather than of LoRA fine-tuning.
 - The answer axis moves less. Conditional inconsistency falls on average on all six models, but only MiniLM-L12 (-0.37 pp) survives the correction, with MiniLM-L6 at the boundary (adjusted p = 0.052).
-- Ranking quality is preserved on all 150 arms (six models, five folds, five seeds), well inside the pre-registered non-inferiority margin. Capability transfers to the unseen format in full, while invariance transfers only partly and unevenly across models, which is the clearest limit on the intervention.
+- Ranking quality is preserved on all 150 arms (six models, five folds, five seeds), well inside the non-inferiority margin of -0.03 in MRR. Capability transfers to the unseen format in full, while invariance transfers only partly and unevenly across models, which is the clearest limit on the intervention.
 
 Figures and intervals are in [`notebooks/h2/h2_analysis.ipynb`](notebooks/h2/h2_analysis.ipynb).
 
@@ -49,7 +49,7 @@ A constructed upload-limit scenario showing how format sensitivity can change wh
 ## Repository layout
 
 ```
-src/fsr/           # library code
+src/fsr/           # library code (module list in src/fsr/README.md)
   formats.py       #   the five metadata renderers under study
   passages.py      #   tokenizer contract, body budgeting, truncation
   scoring.py       #   cross-encoder scoring primitives
@@ -57,16 +57,18 @@ src/fsr/           # library code
   within_query.py  #   answer-axis statistics over one query's candidates
   selection.py     #   the sweep rule that picks the invariance weight
   comparison.py    #   a trained arm against the untrained baseline, both axes
-  h2_layout.py     #   artefact paths for the mitigation phase
-  h1_results.py    #   notebook readers and table builders
-  h2_results.py    #
-  corpus/          #   infobox location and text extraction
-  models/          #   model loading and vendor-specific patches
+  h1_results.py    #   H1 notebook readers and table builders
+  h2_results.py    #   H2 notebook readers and table builders
+  corpus/          #   corpus construction
+  models/          #   model roster, loading, and the jina-v2 patch
   training/        #   batch construction and the composite objective
+  representation/  #   the representation study
+  standardisation/ #   the standardisation study
 scripts/           # runnable pipeline entry points
 notebooks/         # analysis notebooks
-data/              # refined corpus, raw results, run-time logs
-adapters/          # trained LoRA adapter weights
+tests/             # unit tests
+data/              # result artefacts and run logs; the corpus is a release asset
+adapters/          # how to download, license, and load the trained adapters
 docs/              # reproduction guide
 ```
 
@@ -100,7 +102,7 @@ Multi-licensed (full breakdown in [`SOURCES.md`](SOURCES.md)):
 
 - Code (`src/`, `scripts/`, `notebooks/`): MIT.
 - Derived corpora (`data/`): CC BY-SA 3.0, inherited from Natural Questions and Wikipedia.
-- LoRA adapters (`adapters/`): each inherits its base model's licence. The jina adapter is CC BY-NC 4.0. The others are Apache-2.0-compatible.
+- LoRA adapters (release assets, unpacked into `data/nq/h2/train/`): each inherits its base model's licence. The jina adapters are CC BY-NC 4.0, the bge-base adapters MIT, and the others Apache-2.0.
 
 ## Citation
 
