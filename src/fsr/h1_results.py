@@ -544,3 +544,137 @@ def family_table(
             frame[adjusted] = holm(frame[raw])
             frame[holds] = frame[adjusted] < alpha
     return frame
+
+
+def resample_draws(per_draw: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Average each replicate over a resample of the draws.
+
+    Args:
+        per_draw: One row per replicate, one column per draw.
+        rng: The source of the resample.
+
+    Returns:
+        One mean per replicate.
+    """
+    count = per_draw.shape[1]
+    picks = rng.integers(0, count, size=per_draw.shape)
+    return np.take_along_axis(per_draw, picks, axis=1).mean(axis=1)
+
+
+def _top1(entry: dict[str, Any]) -> dict[str, np.ndarray]:
+    """Return, per format, whether the gold passage ranks first."""
+    return {
+        name: np.asarray(ranks) == 1.0
+        for name, ranks in entry["reciprocal_ranks"].items()
+    }
+
+
+def _draw_summary(
+    points: dict[int, float],
+    replicates: list[np.ndarray],
+    null: float,
+    rng: np.random.Generator,
+    tail: float,
+) -> dict[str, float]:
+    """Summarise one model over the draws: mean, interval and p-value."""
+    means = resample_draws(np.column_stack(replicates), rng)
+    row = {f"draw {draw}": value for draw, value in points.items()}
+    row.update(
+        {
+            "mean": float(np.mean(list(points.values()))),
+            "ci_lo": float(np.percentile(means, tail)),
+            "ci_hi": float(np.percentile(means, 100 - tail)),
+            "p_above": bootstrap_p_above(means, null),
+        }
+    )
+    return row
+
+
+def draw_score_table(
+    cross_by_draw: dict[int, dict[str, Any]],
+    threshold: float = MEDIUM_EFFECT,
+    n_boot: int = DEFAULT_N_BOOT,
+    seed: int = DEFAULT_SEED,
+    ci: float = DEFAULT_CI,
+    alpha: float = FAMILY_ALPHA,
+) -> pd.DataFrame:
+    """Summarise the score axis of every model over the draws of the test split.
+
+    Each replicate resamples the records within every draw and then the draws,
+    so the interval and the p-value carry the variation between draws as well
+    as within one. The p-value tests for a largest effect above the threshold
+    and is corrected with Holm across the models.
+
+    Args:
+        cross_by_draw: The cross-query entries of each draw, by draw seed.
+        threshold: The effect size the claim must exceed.
+        n_boot: The number of replicates.
+        seed: The seed for the resample.
+        ci: The interval width.
+        alpha: The family-wise error rate.
+
+    Returns:
+        One row per model: the largest effect under each draw, their mean, the
+        interval, and the raw and Holm-adjusted p-values with the verdict.
+    """
+    tail = (1.0 - ci) / 2.0 * 100.0
+    rng = np.random.default_rng(seed)
+    slugs = next(iter(cross_by_draw.values())).keys()
+    rows = {}
+    for slug in slugs:
+        points, replicates = {}, []
+        for offset, (draw, entries) in enumerate(cross_by_draw.items()):
+            entry = entries[slug]
+            points[draw] = entry["stats"]["summary"]["max_abs_cohen_d"]
+            replicates.append(
+                bootstrap_max_abs_d_replicates(entry["scores"], n_boot, seed + offset)
+            )
+        rows[slug] = _draw_summary(points, replicates, threshold, rng, tail)
+    frame = _frame(rows)
+    frame["holm_p"] = holm(frame["p_above"])
+    frame["above"] = frame["holm_p"] < alpha
+    return frame
+
+
+def draw_answer_table(
+    within_by_draw: dict[int, dict[str, Any]],
+    n_boot: int = DEFAULT_N_BOOT,
+    seed: int = DEFAULT_SEED,
+    ci: float = DEFAULT_CI,
+    alpha: float = FAMILY_ALPHA,
+) -> pd.DataFrame:
+    """Summarise the answer axis of every model over the draws of the test split.
+
+    Each replicate resamples the queries within every draw and then the draws.
+    The p-value tests for inconsistency above zero and is corrected with Holm
+    across the models.
+
+    Args:
+        within_by_draw: The within-query entries of each draw, by draw seed.
+        n_boot: The number of replicates.
+        seed: The seed for the resample.
+        ci: The interval width.
+        alpha: The family-wise error rate.
+
+    Returns:
+        One row per model: the conditional inconsistency under each draw, in
+        percent, their mean, the interval, and the raw and Holm-adjusted
+        p-values with the verdict.
+    """
+    tail = (1.0 - ci) / 2.0 * 100.0
+    rng = np.random.default_rng(seed)
+    slugs = next(iter(within_by_draw.values())).keys()
+    rows = {}
+    for slug in slugs:
+        points, replicates = {}, []
+        for offset, (draw, entries) in enumerate(within_by_draw.items()):
+            entry = entries[slug]
+            points[draw] = entry["conditional_inconsistency"]["inconsistency_pct"]
+            replicates.append(
+                bootstrap_inconsistency_replicates(_top1(entry), n_boot, seed + offset)
+            )
+        rows[slug] = _draw_summary(points, replicates, 0.0, rng, tail)
+    frame = _frame(rows)
+    frame["holm_p"] = holm(frame["p_above"])
+    frame["above"] = frame["holm_p"] < alpha
+    return frame

@@ -13,15 +13,15 @@ Sensitivity is measured on two axes: the shift in a passage's absolute score, as
 
 ### H1: characterisation
 
-- Format choice shifts a passage's score by up to **Cohen's |d| = 0.94** on the reported draw of the evaluation sample (0.88–1.17 across five draws for that model, MiniLM-L12), above the medium-effect threshold on four of the six models (MiniLM-L6, MiniLM-L12, mxbai-v1, jina-v2). The two BGE models fall below it (|d| < 0.5).
-- Ranking disturbance does not track that ordering. Conditional inconsistency peaks at **17.7%** on `bge-reranker-base` (the model least sensitive by |d|), and the three most inconsistent models separate from the other three on non-overlapping intervals. The two axes are therefore near-independent across the six models and capture distinct failure modes.
+- Format choice shifts a passage's score by up to **Cohen's |d| = 0.97** (MiniLM-L12, mean over five draws of the evaluation sample), above the medium-effect threshold on four of the six models (MiniLM-L6, MiniLM-L12, mxbai-v1, jina-v2). The two BGE models fall below it on average (|d| < 0.5).
+- Ranking disturbance does not track that ordering. Conditional inconsistency peaks at **17.1%** on `bge-reranker-base` (the model least sensitive by |d|), and the three most inconsistent models separate from the other three on non-overlapping intervals. The two axes are therefore near-independent across the six models and capture distinct failure modes.
 
-Figures and intervals are in [`notebooks/h1/h1_analysis.ipynb`](notebooks/h1/h1_analysis.ipynb).
+Every value is the mean over the five draws, with intervals that resample the draws as well as the records or queries within each. Figures and intervals are in [`notebooks/h1/h1_analysis.ipynb`](notebooks/h1/h1_analysis.ipynb).
 
 **Supporting studies**
 
 - Metadata-only ablation: whether the sensitivity comes from the metadata block or from its interaction with the surrounding prose. [Notebook](notebooks/h1/h1_ablation_metadata_only.ipynb)
-- Split-draw sweep: whether the characterisation depends on which tenth of the corpus was held out, over five draws of the evaluation sample. [Notebook](notebooks/h1/h1_seed_sweep.ipynb)
+- Split-draw sweep: how far the characterisation varies between the five draws of the evaluation sample it is averaged over, and how intervals from a single draw would understate that variation. [Notebook](notebooks/h1/h1_seed_sweep.ipynb)
 - Truncation check: whether the few passages that still exceed a model's context after budgeting change the result, by scoring them again with a body that fits every tokenizer. [Notebook](notebooks/h1/h1_truncation.ipynb)
 
 ### H2: mitigation

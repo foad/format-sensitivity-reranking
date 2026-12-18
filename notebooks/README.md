@@ -3,9 +3,9 @@
 Analysis notebooks that produce the figures and tables. Each writes its figures to the `figures/` directory beside it.
 
 ## `h1/`
-- `h1_analysis.ipynb`: primary results on both axes, and the claims across the roster.
-- `h1_ablation_metadata_only.ipynb`: both axes with the body removed, the metadata alone.
-- `h1_seed_sweep.ipynb`: the same measurement over five draws of the test split, and the coverage of the reported intervals.
+- `h1_analysis.ipynb`: primary results on both axes, as the mean over five draws of the test split, and the claims across the roster.
+- `h1_ablation_metadata_only.ipynb`: both axes with the body removed, the metadata alone, over the same five draws.
+- `h1_seed_sweep.ipynb`: the variation between the five draws of the test split, and the coverage of intervals bootstrapped from a single draw.
 - `h1_truncation.ipynb`: the passages that still exceed a model's context, scored again with a body that fits.
 
 ## `h2/`

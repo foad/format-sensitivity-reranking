@@ -67,7 +67,7 @@ uv run python scripts/watch.py
 
 | Stage | Axis | Records | Default |
 |---|---|---|---|
-| 1, 2 | cross-query, within-query | `test`, the reported result | on |
+| 1, 2 | cross-query, within-query | `test`, one of the five draws | on |
 | 3, 4 | cross-query, within-query | `nq_val`, an independent check | on |
 | 5, 6 | cross-query, within-query | `all`, the whole corpus | off |
 
@@ -96,8 +96,9 @@ Each job writes `data/nq/h1/test_rescore_{model}.json`, read by
 
 ### Split-draw sweep
 
-The reported result uses the split drawn with seed 42 in `data/nq/`. Each
-further draw gets its own corpus directory, `data/nq_s{seed}/`, which links to
+The characterisation is reported as the mean over five draws of the split. The
+draw with seed 42 lives in `data/nq/` and is the one the mitigation uses; each
+other draw gets its own corpus directory, `data/nq_s{seed}/`, which links to
 the parsed corpus and the mined negatives in `data/nq/` so that only the split
 changes:
 
@@ -116,8 +117,9 @@ DATA_ROOT=data/nq_s1 STAGES=1,2 GPUS=0,1,2 bash scripts/h1/run.sh
 ```
 
 Repeat for seeds 1 to 4. Results land in `data/nq_s{seed}/h1/`, read by
-[`../notebooks/h1/h1_seed_sweep.ipynb`](../notebooks/h1/h1_seed_sweep.ipynb),
-which uses every draw whose six models are all measured.
+[`../notebooks/h1/h1_analysis.ipynb`](../notebooks/h1/h1_analysis.ipynb),
+[`../notebooks/h1/h1_ablation_metadata_only.ipynb`](../notebooks/h1/h1_ablation_metadata_only.ipynb)
+and [`../notebooks/h1/h1_seed_sweep.ipynb`](../notebooks/h1/h1_seed_sweep.ipynb).
 
 ## H2
 
